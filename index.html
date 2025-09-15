@@ -1,0 +1,650 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.7">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="en"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;Professional Proposal Generator&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>body {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: #f8f9fa;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding-bottom: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.navbar-brand {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-weight: 600;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.page {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: none;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.page.active {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: block;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.card {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-bottom: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.card-header {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: #0d6efd;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: white;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 10px 10px 0 0 !important;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.btn-primary {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: #0d6efd;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border: none;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.btn-success {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: #198754;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border: none;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.table thead th {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: #0d6efd;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: white;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>#proposalDocument {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: white;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 40px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.proposal-header {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-bottom: 2px solid #0d6efd;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding-bottom: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-bottom: 30px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.proposal-footer {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-top: 2px solid #0d6efd;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding-top: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-top: 30px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.item-table {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-collapse: collapse;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.item-table th, .item-table td {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border: 1px solid #dee2e6;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>text-align: left;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.item-table th {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: #f8f9fa;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.total-row {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-weight: bold;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: #f1f8ff;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.na-item {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: #f8f9fa;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #6c757d;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.na-badge {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: #6c757d;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.item-controls {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>gap: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.quantity-control {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 100px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.form-check-input {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-top: 0;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Navigation --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;nav class="navbar navbar-expand-lg navbar-dark bg-dark"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="container"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;a class="navbar-brand" href="#"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;i class="fas fa-file-contract me-2"&gt;&lt;/i&gt;Proposal Generator</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="navbar-nav ms-auto"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;a class="nav-link" href="#" id="navForm"&gt;New Proposal&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;a class="nav-link" href="#" id="navDashboard"&gt;Dashboard&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/nav&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="container mt-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Form Page --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="page active" id="formPage"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="card-header"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h3 class="card-title mb-0"&gt;&lt;i class="fas fa-edit me-2"&gt;&lt;/i&gt;Proposal Form&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="card-body"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;form id="proposalForm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="mb-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;label for="clientName" class="form-label"&gt;Client Name&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;input type="text" class="form-control" id="clientName" required&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="mb-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;label for="clientEmail" class="form-label"&gt;Client Email&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;input type="email" class="form-control" id="clientEmail" required&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="mb-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;label for="proposalDate" class="form-label"&gt;Proposal Date&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;input type="date" class="form-control" id="proposalDate" required&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                        </span></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h5 class="mt-4 mb-3"&gt;Items&lt;/h5&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                        </span></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="card mb-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="card-body"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="row align-items-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div class="col-md-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;div class="form-check"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;input class="form-check-input item-toggle" type="checkbox" id="sophosToggle" checked data-item="sophos"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div class="col-md-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;label class="form-label"&gt;Sophos License&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;p class="text-muted small mb-0"&gt;$300 each&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div class="col-md-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;div class="item-controls"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;input type="number" class="form-control quantity-control item-qty" data-price="300" id="sophosQty" min="1" value="1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;span class="badge bg-success" id="sophosStatus"&gt;Active&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div class="col-md-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;label class="form-label"&gt;Total: $&lt;span id="sophosTotal"&gt;300.00&lt;/span&gt;&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                        </span></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="card mb-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="card-body"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="row align-items-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div class="col-md-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;div class="form-check"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;input class="form-check-input item-toggle" type="checkbox" id="googleToggle" checked data-item="google"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div class="col-md-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;label class="form-label"&gt;Google License&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;p class="text-muted small mb-0"&gt;$250 each&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div class="col-md-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;div class="item-controls"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;input type="number" class="form-control quantity-control item-qty" data-price="250" id="googleQty" min="1" value="1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;span class="badge bg-success" id="googleStatus"&gt;Active&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div class="col-md-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;label class="form-label"&gt;Total: $&lt;span id="googleTotal"&gt;250.00&lt;/span&gt;&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                        </span></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="card mb-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="card-body"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="row align-items-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div class="col-md-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;div class="form-check"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;input class="form-check-input item-toggle" type="checkbox" id="azureToggle" checked data-item="azure"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div class="col-md-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;label class="form-label"&gt;Azure&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;p class="text-muted small mb-0"&gt;$1000 each&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div class="col-md-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;div class="item-controls"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;input type="number" class="form-control quantity-control item-qty" data-price="1000" id="azureQty" min="1" value="1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;span class="badge bg-success" id="azureStatus"&gt;Active&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div class="col-md-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;label class="form-label"&gt;Total: $&lt;span id="azureTotal"&gt;1000.00&lt;/span&gt;&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                        </span></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="card mb-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="card-body"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="row align-items-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div class="col-md-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;div class="form-check"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;input class="form-check-input item-toggle" type="checkbox" id="teamsToggle" checked data-item="teams"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div class="col-md-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;label class="form-label"&gt;Microsoft Teams&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;p class="text-muted small mb-0"&gt;$50 each&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div class="col-md-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;div class="item-controls"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;input type="number" class="form-control quantity-control item-qty" data-price="50" id="teamsQty" min="1" value="1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;span class="badge bg-success" id="teamsStatus"&gt;Active&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div class="col-md-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;label class="form-label"&gt;Total: $&lt;span id="teamsTotal"&gt;50.00&lt;/span&gt;&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                        </span></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="row mb-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="col-12"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;h4&gt;Grand Total: $&lt;span id="grandTotal"&gt;1600.00&lt;/span&gt;&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                        </span></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;button type="submit" class="btn btn-primary btn-lg"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;i class="fas fa-paper-plane me-2"&gt;&lt;/i&gt;Submit Proposal</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/form&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Dashboard Page --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="page" id="dashboardPage"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="card-header"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h3 class="card-title mb-0"&gt;&lt;i class="fas fa-tachometer-alt me-2"&gt;&lt;/i&gt;Proposal Dashboard&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="card-body"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="table-responsive"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;table class="table table-striped table-hover"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;thead&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;th&gt;ID&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;th&gt;Client Name&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;th&gt;Date&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;th&gt;Total Amount&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;th&gt;Actions&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/thead&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;tbody id="proposalsTable"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;!-- Table rows will be generated dynamically --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/tbody&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/table&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button id="backToForm" class="btn btn-primary mt-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;i class="fas fa-plus me-2"&gt;&lt;/i&gt;Create New Proposal</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Proposal Page --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="page" id="proposalPage"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="d-flex justify-content-between align-items-center mb-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;h2&gt;&lt;i class="fas fa-file-alt me-2"&gt;&lt;/i&gt;Proposal Document&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button id="printProposal" class="btn btn-primary me-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;i class="fas fa-print me-2"&gt;&lt;/i&gt;Print</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button id="backToDashboard" class="btn btn-secondary"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;i class="fas fa-arrow-left me-2"&gt;&lt;/i&gt;Back to Dashboard</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div id="proposalDocument"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="proposal-header"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="row"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="col-md-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h1&gt;PROFESSIONAL PROPOSAL&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p&gt;Prepared for: &lt;span id="propClientName"&gt;&lt;/span&gt;&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="col-md-6 text-end"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p&gt;&lt;strong&gt;Date:&lt;/strong&gt; &lt;span id="propDate"&gt;&lt;/span&gt;&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p&gt;&lt;strong&gt;Proposal ID:&lt;/strong&gt; &lt;span id="propId"&gt;&lt;/span&gt;&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="proposal-body"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h3 class="mt-4"&gt;Introduction&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p&gt;We are pleased to submit this proposal for your consideration. This document outlines the products and services we recommend to meet your requirements, along with associated costs.&lt;/p&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                    </span></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h3 class="mt-4"&gt;Proposed Solutions&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p&gt;After careful analysis of your needs, we propose the following solutions:&lt;/p&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                    </span></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;table class="item-table"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;thead&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;th&gt;Item Description&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;th&gt;Quantity&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;th&gt;Unit Price&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;th&gt;Total&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/thead&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;tbody id="proposalItems"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;!-- Items will be populated here --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/tbody&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;tfoot&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;tr class="total-row"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;td colspan="3" class="text-end"&gt;&lt;strong&gt;Grand Total:&lt;/strong&gt;&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;td&gt;$&lt;span id="proposalTotal"&gt;&lt;/span&gt;&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/tfoot&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/table&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                    </span></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h3 class="mt-4"&gt;Terms and Conditions&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p&gt;This proposal is valid for 30 days from the date of issue. Payment terms are net 15 upon invoice receipt. All services are subject to our standard terms and conditions.&lt;/p&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                    </span></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p&gt;Implementation will begin upon receipt of signed agreement and purchase order. We estimate project completion within 2-4 weeks from kickoff.&lt;/p&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                    </span></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h3 class="mt-4"&gt;Conclusion&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p&gt;We are confident that our proposed solutions will meet your requirements and expectations. We look forward to the opportunity to work with you.&lt;/p&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                    </span></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p&gt;Sincerely,&lt;br&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>The Team at Tech Solutions Inc.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="proposal-footer"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p&gt;Tech Solutions Inc. | 123 Business Blvd, Suite 100 | Anytown, ST 12345&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p&gt;Phone: (555) 123-4567 | Email: info@techsolutions.com | Web: www.techsolutions.com&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Data storage for proposals</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let proposals = JSON.parse(localStorage.getItem('proposals')) || [];</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let currentProposalId = null;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// DOM elements</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const formPage = document.getElementById('formPage');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const dashboardPage = document.getElementById('dashboardPage');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const proposalPage = document.getElementById('proposalPage');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const proposalsTable = document.getElementById('proposalsTable');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const proposalForm = document.getElementById('proposalForm');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const navForm = document.getElementById('navForm');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const navDashboard = document.getElementById('navDashboard');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const backToForm = document.getElementById('backToForm');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const backToDashboard = document.getElementById('backToDashboard');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const printProposal = document.getElementById('printProposal');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Show a specific page and hide others</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function showPage(page) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>formPage.classList.remove('active');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>dashboardPage.classList.remove('active');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>proposalPage.classList.remove('active');</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>page.classList.add('active');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Toggle item applicability</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function toggleItem(item) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const toggle = document.getElementById(`${item}Toggle`);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const qty = document.getElementById(`${item}Qty`);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const status = document.getElementById(`${item}Status`);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const total = document.getElementById(`${item}Total`);</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (toggle.checked) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>qty.disabled = false;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>status.textContent = 'Active';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>status.className = 'badge bg-success';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>qty.disabled = true;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>status.textContent = 'Non Applicable';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>status.className = 'badge bg-secondary na-badge';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>total.textContent = '0.00';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>calculateTotals();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Calculate item totals and grand total</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function calculateTotals() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const itemInputs = document.querySelectorAll('.item-qty');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>let grandTotal = 0;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>itemInputs.forEach(input =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const toggle = document.getElementById(`${input.id.replace('Qty', 'Toggle')}`);</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (toggle.checked) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const qty = parseInt(input.value) || 0;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const price = parseFloat(input.getAttribute('data-price'));</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const total = qty * price;</p>
+<p class="p2"><span class="Apple-converted-space">                    </span></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>document.getElementById(`${input.id.replace('Qty', 'Total')}`).textContent = total.toFixed(2);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>grandTotal += total;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('grandTotal').textContent = grandTotal.toFixed(2);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Generate a unique ID for proposals</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function generateId() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>return 'prop_' + Date.now() + '_' + Math.floor(Math.random() * 1000);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Save proposal to storage</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function saveProposal(proposal) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>proposals.push(proposal);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>localStorage.setItem('proposals', JSON.stringify(proposals));</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Render the proposals table</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function renderProposalsTable() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>proposalsTable.innerHTML = '';</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (proposals.length === 0) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>proposalsTable.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;td colspan="5" class="text-center"&gt;No proposals found. Create your first proposal!&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>proposals.forEach(proposal =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const row = document.createElement('tr');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>row.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;td&gt;${proposal.id.substring(0, 8)}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;td&gt;${proposal.clientName}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;td&gt;${proposal.date}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;td&gt;$${proposal.total.toFixed(2)}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;button class="btn btn-sm btn-success view-proposal" data-id="${proposal.id}"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;i class="fas fa-file-alt me-1"&gt;&lt;/i&gt;Create Proposal</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>proposalsTable.appendChild(row);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Add event listeners to view buttons</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.querySelectorAll('.view-proposal').forEach(button =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>button.addEventListener('click', function() {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const proposalId = this.getAttribute('data-id');</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>showProposal(proposalId);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Show proposal document</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function showProposal(proposalId) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const proposal = proposals.find(p =&gt; p.id === proposalId);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (!proposal) return;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>currentProposalId = proposalId;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Populate proposal document</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('propClientName').textContent = proposal.clientName;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('propDate').textContent = proposal.date;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('propId').textContent = proposalId.substring(0, 8);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('proposalTotal').textContent = proposal.total.toFixed(2);</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Populate items table</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const itemsTable = document.getElementById('proposalItems');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>itemsTable.innerHTML = '';</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>proposal.items.forEach(item =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const row = document.createElement('tr');</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (item.applicable) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>row.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;td&gt;${item.name}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;td&gt;${item.quantity}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;td&gt;$${item.price.toFixed(2)}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;td&gt;$${(item.quantity * item.price).toFixed(2)}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>row.className = 'na-item';</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>row.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;td&gt;${item.name}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;td colspan="3" class="text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="badge bg-secondary"&gt;Non Applicable&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>itemsTable.appendChild(row);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>showPage(proposalPage);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Event Listeners</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.querySelectorAll('.item-toggle').forEach(toggle =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>toggle.addEventListener('change', function() {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const item = this.getAttribute('data-item');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>toggleItem(item);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.querySelectorAll('.item-qty').forEach(input =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>input.addEventListener('input', calculateTotals);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>proposalForm.addEventListener('submit', function(e) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>e.preventDefault();</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const clientName = document.getElementById('clientName').value;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const clientEmail = document.getElementById('clientEmail').value;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const proposalDate = document.getElementById('proposalDate').value;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const items = [</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>name: 'Sophos License',</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>quantity: parseInt(document.getElementById('sophosQty').value) || 0,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>price: 300,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>applicable: document.getElementById('sophosToggle').checked</p>
+<p class="p1"><span class="Apple-converted-space">                </span>},</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>name: 'Google License',</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>quantity: parseInt(document.getElementById('googleQty').value) || 0,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>price: 250,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>applicable: document.getElementById('googleToggle').checked</p>
+<p class="p1"><span class="Apple-converted-space">                </span>},</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>name: 'Azure',</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>quantity: parseInt(document.getElementById('azureQty').value) || 0,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>price: 1000,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>applicable: document.getElementById('azureToggle').checked</p>
+<p class="p1"><span class="Apple-converted-space">                </span>},</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>name: 'Microsoft Teams',</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>quantity: parseInt(document.getElementById('teamsQty').value) || 0,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>price: 50,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>applicable: document.getElementById('teamsToggle').checked</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>];</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const total = items.reduce((sum, item) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return item.applicable ? sum + (item.quantity * item.price) : sum;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}, 0);</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const proposal = {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>id: generateId(),</p>
+<p class="p1"><span class="Apple-converted-space">                </span>clientName,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>clientEmail,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>date: proposalDate,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>items,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>total</p>
+<p class="p1"><span class="Apple-converted-space">            </span>};</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>saveProposal(proposal);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>renderProposalsTable();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>showPage(dashboardPage);</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Reset form</p>
+<p class="p1"><span class="Apple-converted-space">            </span>proposalForm.reset();</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Reset toggles</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.querySelectorAll('.item-toggle').forEach(toggle =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>toggle.checked = true;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Reset quantities</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('sophosQty').value = 1;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('googleQty').value = 1;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('azureQty').value = 1;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('teamsQty').value = 1;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Enable all inputs</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.querySelectorAll('.item-qty').forEach(input =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>input.disabled = false;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Reset status badges</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.querySelectorAll('[id$="Status"]').forEach(badge =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>badge.textContent = 'Active';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>badge.className = 'badge bg-success';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>calculateTotals();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>navForm.addEventListener('click', function(e) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>e.preventDefault();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>showPage(formPage);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>navDashboard.addEventListener('click', function(e) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>e.preventDefault();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>renderProposalsTable();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>showPage(dashboardPage);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>backToForm.addEventListener('click', function() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>showPage(formPage);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>backToDashboard.addEventListener('click', function() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>showPage(dashboardPage);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>printProposal.addEventListener('click', function() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>window.print();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Initialize the app</p>
+<p class="p1"><span class="Apple-converted-space">        </span>calculateTotals();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>renderProposalsTable();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
